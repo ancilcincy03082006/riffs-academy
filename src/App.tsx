@@ -165,6 +165,19 @@ const features = [
   { title: 'Recording Studio Access', icon: <FaLaptop className="text-xl" /> },
 ]
 
+const faqItems = [
+  { question: 'Do you offer trial classes?', answer: 'Yes, we offer a complimentary demo session to help families experience the academy before enrolling.' },
+  { question: 'What is the age limit?', answer: 'We welcome learners from age 5 to adults, with lessons tailored to the student’s stage and goals.' },
+  { question: 'Do you provide online classes?', answer: 'Our academy offers hybrid learning with live online sessions, recorded feedback, and studio support.' },
+  { question: 'Are certifications offered?', answer: 'Students can earn performance certificates, exam preparation support, and annual showcase credentials.' },
+]
+
+const blogPosts = [
+  { title: 'Benefits of Learning Music', excerpt: 'Why a disciplined music practice can sharpen focus, memory, and confidence.', category: 'Lifestyle' },
+  { title: 'Beginner Guitar Guide', excerpt: 'Simple steps to build strength, rhythm, and confidence on the guitar.', category: 'Instrument' },
+  { title: 'Piano Practice Tips', excerpt: 'Create a routine that keeps your technique refined and your performance polished.', category: 'Technique' },
+]
+
 function App() {
   const [theme, setTheme] = useState<ThemeMode>('dark')
   const [menuOpen, setMenuOpen] = useState(false)
@@ -291,7 +304,7 @@ function App() {
                       <span className="hidden sm:inline">Riffs Academy of Music</span>
                     </a>
                     <nav className="hidden items-center gap-6 text-sm text-slate-300 lg:flex">
-                      {['Home', 'About', 'Courses', 'Faculty', 'Gallery', 'Achievements', 'Contact'].map((item) => (
+                      {['Home', 'About', 'Courses', 'Faculty', 'Gallery', 'Achievements', 'Blog', 'FAQ', 'Contact'].map((item) => (
                         <a key={item} href={`#${item.toLowerCase()}`} className="transition hover:text-amber-300">
                           {item}
                         </a>
@@ -311,7 +324,7 @@ function App() {
                   {menuOpen && (
                     <div className="border-t border-white/10 bg-slate-950/95 px-4 py-4 lg:hidden">
                       <div className="flex flex-col gap-3 text-sm text-slate-300">
-                        {['Home', 'About', 'Courses', 'Faculty', 'Gallery', 'Achievements', 'Contact'].map((item) => (
+                        {['Home', 'About', 'Courses', 'Faculty', 'Gallery', 'Achievements', 'Blog', 'FAQ', 'Contact'].map((item) => (
                           <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenuOpen(false)} className="transition hover:text-amber-300">
                             {item}
                           </a>
@@ -550,6 +563,42 @@ function App() {
                         </motion.div>
                       )}
                     </AnimatePresence>
+                  </section>
+
+                  <section id="blog" className="px-4 py-20 sm:px-6 lg:px-8">
+                    <div className="mx-auto max-w-7xl">
+                      <div className="mb-10 max-w-2xl">
+                        <p className="text-sm uppercase tracking-[0.35em] text-amber-300">Blog</p>
+                        <h2 className="mt-3 text-3xl font-semibold text-white sm:text-4xl">Read insights from the academy’s artists and educators.</h2>
+                      </div>
+                      <div className="grid gap-6 md:grid-cols-3">
+                        {blogPosts.map((post) => (
+                          <article key={post.title} className="glass-card rounded-[1.75rem] border border-white/10 bg-slate-900/70 p-6 backdrop-blur-xl">
+                            <p className="text-sm uppercase tracking-[0.3em] text-amber-300">{post.category}</p>
+                            <h3 className="mt-3 text-xl font-semibold text-white">{post.title}</h3>
+                            <p className="mt-3 text-sm text-slate-300">{post.excerpt}</p>
+                            <a href="#contact" className="mt-6 inline-flex text-sm font-medium text-amber-200">Read more →</a>
+                          </article>
+                        ))}
+                      </div>
+                    </div>
+                  </section>
+
+                  <section id="faq" className="px-4 py-20 sm:px-6 lg:px-8">
+                    <div className="mx-auto max-w-7xl rounded-[2rem] border border-white/10 bg-slate-900/70 p-8 backdrop-blur-xl">
+                      <div className="mb-10 max-w-2xl">
+                        <p className="text-sm uppercase tracking-[0.35em] text-amber-300">FAQ</p>
+                        <h2 className="mt-3 text-3xl font-semibold text-white sm:text-4xl">Questions answered before you begin.</h2>
+                      </div>
+                      <div className="space-y-4">
+                        {faqItems.map((item) => (
+                          <div key={item.question} className="rounded-[1.25rem] border border-white/10 bg-white/10 p-4">
+                            <p className="font-medium text-white">{item.question}</p>
+                            <p className="mt-3 text-sm text-slate-300">{item.answer}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
                   </section>
 
                   <section id="contact" className="px-4 py-20 sm:px-6 lg:px-8">
